@@ -9,6 +9,9 @@ const { sendMovieRequestApprovalEmail, sendMovieRequestRejectionEmail, sendWelco
 const app = express();
 app.use(express.json());
 
+// Lightweight endpoint for uptime pings (keeps the Render free instance awake)
+app.get('/health', (req, res) => res.status(200).send('OK'));
+
 // Configure CORS to allow both localhost and deployed URL
 const allowedOrigins = [
     'http://localhost:5000',
